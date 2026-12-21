@@ -1,0 +1,367 @@
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 15% 15%, #604522, transparent 35%),
+        radial-gradient(ellipse at 85% 80%, #493419, transparent 40%),
+        linear-gradient(135deg, #171008, #302213, #100c07);
+    color: #eadfc9;
+    font-family: Georgia, serif;
+    line-height: 1.8;
+}
+
+/* =========================================
+   2. DISTRIBUCIÓN DE LA PÁGINA
+========================================= */
+
+.contenedor {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "icono titulo"
+        "navegacion contenido";
+    gap: 24px;
+    max-width: 1500px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* =========================================
+   3. IMAGEN DE ODÍN
+========================================= */
+
+.icono {
+    grid-area: icono;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #493419, #1a1109);
+    border: 4px double #c6a04c;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 25px rgba(201,163,74,.25);
+}
+
+.icono img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px double #d6b45a;
+    box-shadow: 0 0 25px #806126;
+}
+
+/* =========================================
+   4. CABECERA
+========================================= */
+
+.titulo {
+    grid-area: titulo;
+    text-align: center;
+    padding: 45px 25px;
+    background:
+        radial-gradient(circle, #63451f, #24180d 75%);
+    border: 4px double #c6a04c;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(201,163,74,.2);
+}
+
+.titulo::before,
+.titulo::after {
+    content: "✧ ━━━━━━━ ᛟ ━━━━━━━ ✧";
+    display: block;
+    color: #d6b45a;
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.titulo h1 {
+    color: #f0d48b;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: 5px;
+    margin: 18px 0;
+    text-shadow: 0 0 15px #a77c32;
+}
+
+.titulo p {
+    color: #f0dfbd;
+    font-size: 18px;
+}
+
+/* =========================================
+   5. MENÚ DE NAVEGACIÓN
+========================================= */
+
+.navegacion {
+    grid-area: navegacion;
+    background: linear-gradient(180deg, #493419, #171008);
+    border: 4px double #c6a04c;
+    border-radius: 15px;
+    padding: 25px 18px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+    box-shadow: 0 0 25px rgba(201,163,74,.25);
+}
+
+.navegacion h2 {
+    color: #f0d48b;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 2px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #c6a04c;
+}
+
+.navegacion h2::before,
+.navegacion h2::after {
+    content: " ᛟ ";
+    color: #d6b45a;
+}
+
+.navegacion ul {
+    list-style: none;
+}
+
+.navegacion li {
+    margin-bottom: 13px;
+}
+
+.navegacion a {
+    display: block;
+    padding: 12px;
+    background: rgba(185,151,75,.10);
+    border: 1px solid #80632e;
+    border-radius: 8px;
+    color: #f0dfbd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navegacion a::before {
+    content: "ᚱ  ";
+    color: #e0bd64;
+}
+
+.navegacion a:hover {
+    background: linear-gradient(90deg, #80602e, #302313);
+    border-color: #f0d48b;
+    color: #ffffff;
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(225,193,109,.3);
+}
+
+/* =========================================
+   6. PANEL PRINCIPAL
+========================================= */
+
+.contenido {
+    grid-area: contenido;
+    background: linear-gradient(135deg, #352719, #1b140c);
+    border: 3px double #a98743;
+    border-radius: 15px;
+    padding: 30px;
+    min-width: 0;
+    box-shadow: 0 0 30px rgba(0,0,0,.5);
+}
+
+/* =========================================
+   7. APARTADOS EXPLICATIVOS
+========================================= */
+
+.contenido section {
+    position: relative;
+    margin-bottom: 40px;
+    padding: 28px 25px;
+    background:
+        radial-gradient(circle at top left, #70512b, transparent 55%),
+        linear-gradient(135deg, #49351e, #2b1d10 70%);
+    border: 3px double #c6a04c;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 30px rgba(0,0,0,.35),
+        0 5px 20px rgba(0,0,0,.4);
+    scroll-margin-top: 20px;
+}
+
+/* Esquinas decorativas */
+
+.contenido section::before {
+    content: "ᛟ ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᛉ ᛏ ᛒ ᛖ ᛗ ᛟ";
+    display: block;
+    text-align: center;
+    color: #e3c16d;
+    font-size: 17px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px #a77c32;
+}
+
+.contenido section::after {
+    content: "ᛟ  ✧  ━━━━━━━━━━━  ✧  ᛟ";
+    display: block;
+    text-align: center;
+    color: #e3c16d;
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+/* =========================================
+   8. TÍTULOS Y SUBTÍTULOS
+========================================= */
+
+.contenido h2 {
+    color: #f3d88e;
+    font-size: 28px;
+    margin-bottom: 22px;
+    padding: 12px 15px;
+    border-left: 5px solid #e0bd64;
+    border-bottom: 1px solid #a98743;
+    background: linear-gradient(90deg, rgba(201,163,74,.22), transparent);
+    text-shadow: 0 0 10px rgba(201,163,74,.3);
+}
+
+.contenido h3 {
+    color: #f0cd79;
+    font-size: 21px;
+    margin: 25px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(201,163,74,.4);
+}
+
+.contenido h3::before {
+    content: "ᛉ  ";
+    color: #e0bd64;
+}
+
+/* =========================================
+   9. TEXTOS EXPLICATIVOS
+========================================= */
+
+.contenido p {
+    color: #f4e8d2;
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+    margin-bottom: 20px;
+    padding: 15px 20px;
+    background: rgba(13,9,5,.30);
+    border-left: 3px solid #c6a04c;
+    border-radius: 5px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,.2);
+}
+
+.contenido p::first-letter {
+    color: #f0cd79;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* =========================================
+   10. IMÁGENES
+========================================= */
+
+.contenido img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 30px auto;
+    padding: 6px;
+    border: 4px double #d6b45a;
+    border-radius: 10px;
+    background: #493419;
+    box-shadow: 0 5px 25px rgba(0,0,0,.7);
+}
+
+/* =========================================
+   11. TABLAS
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: #302213;
+    border: 3px double #c6a04c;
+}
+
+th {
+    background: linear-gradient(90deg, #80602e, #493419);
+    color: #fff0bd;
+    font-size: 17px;
+}
+
+th, td {
+    border: 1px solid #a98743;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    color: #f0dfbd;
+}
+
+tr:nth-child(even) {
+    background: #40301d;
+}
+
+/* =========================================
+   12. ADAPTACIÓN A MÓVILES
+========================================= */
+
+@media (max-width: 850px) {
+
+    .contenedor {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "icono"
+            "titulo"
+            "navegacion"
+            "contenido";
+        padding: 12px;
+    }
+
+    .icono img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .navegacion {
+        position: static;
+    }
+
+    .contenido {
+        padding: 15px;
+    }
+
+    .contenido section {
+        padding: 20px 14px;
+    }
+
+    .contenido h2 {
+        font-size: 23px;
+    }
+
+    .contenido p {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    .titulo h1 {
+        letter-spacing: 2px;
+    }
+}
